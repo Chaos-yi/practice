@@ -1,0 +1,1845 @@
+/* Shared styles for components */
+
+/* LeftSidebar.js */
+.sidebar-title {
+  margin-bottom: 20px;
+  font-size: 1.4em;
+  color: #007bff;
+  text-align: center;
+}
+
+.new-chat-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.new-chat-button:hover {
+  background-color: #0056b3;
+}
+
+.history-section {
+  margin-top: 20px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 20px;
+}
+
+.history-title {
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-item {
+  padding: 8px 10px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.history-item:hover {
+  background-color: #e9ecef;
+}
+
+.history-item.active {
+  background-color: #ddeeff;
+  font-weight: bold;
+}
+
+/* CenterArea.js Base Styles */
+.center-area .welcome-card {
+  background-color: transparent;
+  padding: 20px;
+  border-radius: 0;
+  text-align: center;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: none;
+  margin-bottom: 30px; /* Space below welcome in initial state */
+}
+
+.center-area .welcome-title {
+  color: #007bff;
+  margin-bottom: 15px;
+  font-size: 2em;
+  font-weight: 600;
+}
+
+.center-area .welcome-subtitle {
+  color: #6c757d;
+  /* margin-bottom: 30px; */ /* Let welcome-card handle bottom margin */
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.center-area .input-area-wrapper {
+    width: 100%;
+    max-width: 750px; /* Consistent width for input section */
+    padding: 0 20px; /* Only horizontal padding initially */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Default state: positioned below welcome */
+}
+
+.center-area .input-area {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 25px;
+  overflow: hidden;
+  background-color: #fff;
+  padding: 5px 5px 5px 15px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+
+.center-area .message-input {
+  flex-grow: 1;
+  padding: 10px 0;
+  border: none;
+  resize: none;
+  min-height: auto;
+  height: 24px;
+  line-height: 24px;
+  font-family: inherit;
+  font-size: 1em;
+  outline: none;
+  background-color: transparent;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.center-area .send-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2em;
+  margin-left: 10px;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.center-area .send-button:hover {
+  background-color: #0056b3;
+}
+
+.center-area .deep-thinking-toggle {
+  margin-top: 10px;
+  font-size: 0.85em;
+  color: #6c757d;
+  width: 100%;
+  max-width: 750px;
+  text-align: center; /* Center toggle text */
+}
+.center-area .deep-thinking-toggle label { cursor: pointer; display: inline-flex; align-items: center; }
+.center-area .deep-thinking-toggle input[type="checkbox"] { margin-right: 8px; cursor: pointer; }
+.center-area .deep-thinking-toggle label svg { margin-right: 4px; vertical-align: middle; font-size: 1.1em; color: #007bff; }
+.center-area .deep-thinking-toggle label input[type="checkbox"]:disabled + svg, .center-area .deep-thinking-toggle label input[type="checkbox"]:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* Initially hide chat history */
+.center-area .chat-history-container {
+    display: none;
+}
+
+/* Styles when chat is active */
+.center-area.chat-active {
+    justify-content: flex-start; /* Align history to top */
+    padding: 0; /* Remove padding from parent to allow full width control */
+}
+
+.center-area.chat-active .welcome-card {
+    display: none; /* Hide welcome message */
+}
+
+.center-area.chat-active .chat-history-container {
+    display: block; /* Show chat history */
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px 20px 0 20px; /* Match sidebar padding (20px) L/R, add top, remove bottom */
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0; /* Reset margin */
+}
+
+.center-area.chat-active .input-area-wrapper {
+    width: 100%;
+    max-width: none; /* Allow wrapper to span full width */
+    padding: 15px 20px 20px 20px; /* Match sidebar padding (20px) L/R */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto; /* Push to bottom */
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.03);
+    background-color: #ffffff;
+}
+
+/* Limit the input itself, not the wrapper */
+.center-area.chat-active .input-area {
+   max-width: 800px; /* Or adjust as needed */
+}
+.center-area.chat-active .deep-thinking-toggle {
+    max-width: 800px; /* Match input width */
+}
+
+/* Message Bubble Styles (can be outside .center-area scope if preferred) */
+.message-bubble { padding: 10px 15px; border-radius: 18px; margin-bottom: 10px; max-width: 80%; word-wrap: break-word; position: relative; line-height: 1.5; }
+.user-message { background-color: #007bff; color: white; border-bottom-right-radius: 5px; margin-left: auto; text-align: left; }
+.assistant-message { background-color: #e9ecef; color: #343a40; border-bottom-left-radius: 5px; margin-right: auto; text-align: left; }
+.error-message { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px; margin: 10px auto; max-width: 90%; text-align: center; padding: 10px 15px;}
+
+/* Streaming Indicator & Spinner Styles (remain the same) */
+@keyframes blink { 50% { opacity: 0; } }
+.streaming-indicator { display: inline-block; animation: blink 1s linear infinite; margin-left: 5px; font-weight: bold; vertical-align: baseline; }
+.spinner { border: 3px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top-color: #fff; width: 18px; height: 18px; animation: spin 1s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* RightSidebar.js */
+.preset-title {
+  font-size: 1em; /* Slightly smaller title */
+  font-weight: 600; /* Bolder title */
+  color: #495057; /* Darker grey */
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dee2e6; /* Lighter border */
+  text-align: center; /* Center the title text */
+}
+
+.preset-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.preset-item {
+  padding: 10px 12px; /* Adjusted padding */
+  margin-bottom: 6px; /* Slightly reduced margin */
+  border-radius: 6px; /* Slightly more rounded corners */
+  background-color: transparent; /* Transparent background */
+  border: none; /* Removed border */
+  display: flex;
+  align-items: center;
+  font-size: 0.9em;
+  color: #495057; /* Default text color */
+  transition: background-color 0.2s ease; /* Smooth hover transition */
+}
+
+.preset-item.clickable {
+  cursor: pointer;
+}
+
+.preset-item.clickable:hover {
+  background-color: #e9ecef; /* Light grey hover */
+  color: #007bff; /* Blue text on hover */
+}
+
+.preset-item.disabled {
+  color: #adb5bd; /* Lighter grey for disabled */
+  background-color: transparent;
+  cursor: not-allowed;
+  position: relative; /* Needed for absolute positioning of tooltip */
+}
+
+/* Custom Tooltip Bubble */
+.preset-item.disabled::before {
+  content: '功能开发中, 敬请期待';
+  position: absolute;
+  right: 100%; /* Position to the left of the item */
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 10px; /* Space between item and tooltip */
+  background-color: #343a40; /* Dark background */
+  color: #fff; /* White text */
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  white-space: nowrap; /* Prevent text wrapping */
+  visibility: hidden; /* Hide initially */
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+  z-index: 10; /* Ensure tooltip is above other elements */
+}
+
+/* Custom Tooltip Arrow */
+.preset-item.disabled::after {
+  content: '';
+  position: absolute;
+  right: 100%; /* Position to the left of the item */
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 5px; /* Position arrow slightly closer */
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent #343a40; /* Arrow pointing right */
+  visibility: hidden; /* Hide initially */
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+  z-index: 10;
+}
+
+/* Show Tooltip on Hover */
+.preset-item.disabled:hover::before,
+.preset-item.disabled:hover::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+.preset-icon {
+  margin-right: 12px; /* Increased space */
+  font-size: 1.1em;
+  min-width: 20px; /* Ensure icons align */
+  text-align: center;
+}
+
+/* Style for the lock icon */
+.preset-item.disabled .preset-icon + span + span {
+  color: #adb5bd; /* Ensure lock icon matches disabled text */
+}
+
+/* CenterArea.js in Chat Mode */
+.center-area.chat-mode {
+  justify-content: flex-end; /* Align content (history+input) towards the bottom */
+  /* padding-bottom: 0; */ /* Remove bottom padding to allow input wrapper full control - Removing as it might conflict */
+  overflow: hidden; /* Prevent main area scroll */
+  position: relative; /* Needed for positioning input wrapper? Maybe not. */
+}
+
+.chat-history-container {
+  flex-grow: 1; /* Allow history to take available space */
+  overflow-y: auto; /* Enable scrolling for chat history */
+  padding: 20px 40px; /* Padding inside history */
+  width: 100%;
+  max-width: 800px; /* Max width for chat content */
+  box-sizing: border-box;
+  /* margin-bottom: 10px; */ /* Space above input wrapper - Let wrapper handle spacing */
+}
+
+/* Keep welcome message styles from before if needed, or adjust */
+.welcome-card {
+  /* Styles remain largely the same, but ensure it fits well initially */
+   margin-bottom: 30px; /* Space below welcome */
+   padding-top: 20px; /* Add some space above welcome text if history is empty */
+}
+
+
+/* Input Area Wrapper - Positioned at the bottom */
+.input-area-wrapper {
+    width: 100%;
+    /* max-width: 750px; */ /* Handled by parent .center-area align-items */
+    padding: 15px 20px 20px 20px; /* Adjusted padding */
+    box-sizing: border-box;
+    background-color: #ffffff; /* Ensure background matches */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto; /* Pushes to bottom within flex container */
+    border-top: 1px solid #dee2e6; /* Add a separator line */
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.03); /* Subtle shadow */
+}
+
+
+/* Input Area adjustments (remove fixed positioning if any) */
+.input-area {
+  /* Remove position: absolute if present */
+  /* position: static; */ /* Ensure it's not absolutely positioned */
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: 100%; /* Take full width of its wrapper */
+  max-width: 750px; /* Limit width of input itself */
+  margin-top: 0; /* Remove top margin if added previously */
+   /* box-shadow: 0 -1px 5px rgba(0,0,0,0.05); /* Optional shadow above input */
+}
+
+
+/* Message Bubble Styles */
+.message-bubble {
+  padding: 10px 15px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  max-width: 80%; /* Limit message width */
+  word-wrap: break-word; /* Wrap long words */
+  position: relative; /* For potential ::before/::after styling */
+  line-height: 1.5;
+}
+
+.user-message {
+  background-color: #007bff;
+  color: white;
+  border-bottom-right-radius: 5px;
+  margin-left: auto; /* Align user messages to the right */
+  text-align: left;
+}
+
+.assistant-message {
+  background-color: #e9ecef;
+  color: #343a40;
+  border-bottom-left-radius: 5px;
+  margin-right: auto; /* Align assistant messages to the left */
+  text-align: left;
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    margin-right: auto;
+    margin-left: auto; /* Center error messages */
+    max-width: 90%;
+    text-align: center;
+}
+
+/* Streaming Indicator */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.streaming-indicator {
+  display: inline-block;
+  animation: blink 1s linear infinite;
+  margin-left: 5px;
+  font-weight: bold;
+  vertical-align: baseline;
+}
+
+
+/* Deep Thinking Toggle */
+.deep-thinking-toggle {
+  margin-top: 10px;
+  font-size: 0.85em;
+  color: #6c757d;
+}
+
+.deep-thinking-toggle label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.deep-thinking-toggle input[type="checkbox"] {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.deep-thinking-toggle label svg {
+    margin-right: 4px; /* Space between icon and text */
+    vertical-align: middle; /* Align icon with text */
+    font-size: 1.1em;
+    color: #007bff; /* Icon color */
+}
+
+.deep-thinking-toggle label input[type="checkbox"]:disabled + svg,
+.deep-thinking-toggle label input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* Loading Spinner for Send Button */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  width: 18px;
+  height: 18px;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Initial State Styles (:not(.chat-active)) */
+.center-area:not(.chat-active) {
+    /* justify-content: center; Inherited from App.css */
+    padding-top: 0vh; /* Reduced padding to move content up */
+}
+.center-area:not(.chat-active) .welcome-card {
+    display: block; /* Explicitly show */
+    background-color: transparent;
+    padding: 300px;
+    border-radius: 0;
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: none;
+    margin-bottom: 30px; /* Space between welcome and input wrapper */
+}
+.center-area:not(.chat-active) .welcome-title {
+    color: #007bff;
+    margin-bottom: 15px;
+    font-size: 2em;
+    font-weight: 600;
+}
+.center-area:not(.chat-active) .welcome-subtitle {
+    color: #6c757d;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+.center-area:not(.chat-active) .chat-history-container {
+    display: none; /* Hide history */
+}
+.center-area:not(.chat-active) .input-area-wrapper {
+    width: 100%;
+    max-width: 750px; /* Match input width */
+    padding: 0 20px; /* Horizontal padding */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* No margin-top: auto; */
+    /* No border-top / box-shadow */
+}
+
+/* Styles for the Competitor Analysis Scene Report Buttons */
+.report-buttons-container {
+    text-align: center; /* Center the buttons */
+    margin-top: 20px;   /* Add some space above the buttons */
+    padding-bottom: 10px; /* Add some space below the buttons within the module */
+}
+
+.competitor-analysis-scene-wrapper {
+    max-width: 100%;
+    overflow-x: hidden; /* 防止水平溢出 */
+    height: 100%; /* <<< Make wrapper fill the center area vertically */
+    width: 100%; /* Ensure full width */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Use flex to manage inner scene container */
+    flex-direction: column;
+}
+
+.customer-thickness-scene-wrapper {
+  max-width: 100%;
+  overflow-x: hidden; /* 防止水平溢出 */
+  height: 100%; /* <<< Make wrapper fill the center area vertically */
+  width: 100%; /* Ensure full width */
+  margin: 0;
+  padding: 0;
+  display: flex; /* Use flex to manage inner scene container */
+  flex-direction: column;
+}
+
+.scene-container {
+    max-width: 100%;
+}
+
+.competitor-scene {
+    width: 100%; 
+    box-sizing: border-box; 
+    padding: 20px 10px; 
+}
+
+.competitor-scene h1 {
+    text-align: center;
+    margin-bottom: 30px; 
+    color: #333;
+    margin-top: 0; /* Remove default top margin */
+    padding-top: 0; /* Remove padding compensation if margin was the issue */
+}
+
+/* Re-using .module from elsewhere, ensure basic styles */
+.module {
+  border: 1px solid #dfe3e8;
+  padding: 25px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  margin-bottom: 25px; /* Space between modules */
+  max-width: 1200px;
+  overflow-x: hidden; /* 隐藏横向溢出 */
+}
+
+.module h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.15em;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+/* Form Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 15px 20px; 
+    margin-bottom: 0px; /* <<< Increased space below grid */
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column; 
+    gap: 6px; /* <<< Reduced gap slightly */
+}
+
+.form-row.full-width {
+    grid-column: 1 / -1; 
+}
+
+/* New styles for flex row */
+.form-row-flex {
+    flex-direction: row; /* Arrange items horizontally */
+    align-items: flex-end; /* Align items to the bottom (label+input vs button) */
+    gap: 15px; /* Gap between location input group and button */
+}
+
+.location-input-wrapper {
+    display: flex;
+    flex-direction: column; /* Stack label and input */
+    gap: 6px; /* Match other rows */
+    flex-grow: 1; /* Allow this group to take available space */
+}
+
+/* Reduce width of location input specifically */
+.location-input-wrapper .form-input {
+    /* Adjust max-width as needed */
+    max-width: 400px; /* <<< Reduced width for location input */
+}
+
+.analyze-button-wrapper {
+    /* padding-bottom: 0; */ /* Remove previous alignment attempt */
+    align-self: flex-end; /* <<< Align the wrapper itself to the bottom of the flex row */
+    margin-bottom: 0; /* Adjust if needed based on input height */
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.form-input {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 300px; 
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Add transition */
+}
+
+/* <<< Add focus style for inputs >>> */
+.form-input:focus {
+    outline: none; /* Remove default browser outline */
+    border-color: #007bff; /* Highlight border on focus */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); /* Add a subtle glow */
+}
+
+.location-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center; /* Align input and button */
+}
+
+.location-input-group .flex-grow {
+    flex-grow: 1; /* Allow input to take available space */
+}
+
+/* General Button Styling */
+.form-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.primary-button {
+    background-color: #007bff;
+    color: white;
+}
+.primary-button:hover {
+    background-color: #0056b3;
+}
+
+.secondary-button {
+    background-color: #6c757d;
+    color: white;
+}
+.secondary-button:hover {
+    background-color: #5a6268;
+}
+
+.module-actions {
+    margin-top: 20px;
+    text-align: right; /* Align button to the right */
+}
+
+/* Info Grid Layout */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Slightly adjusted minmax */
+    gap: 18px 30px; /* <<< Increased gap */
+    margin-bottom: 25px; /* <<< Increased space below */
+    font-size: 0.95em;
+}
+
+.info-grid span {
+    color: #333;
+}
+
+.status-yes {
+    color: #28a745; /* Green color for 'yes' */
+    font-weight: bold;
+}
+
+/* Tag List Styling */
+.tag-list {
+    margin-top: 20px; /* <<< Increased space above */
+    font-size: 0.95em;
+}
+
+.tag-list strong {
+    margin-right: 10px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e0f3ff;
+    padding: 5px 12px; /* <<< Increased padding */
+    border-radius: 15px; /* <<< More rounded */
+    margin: 0 6px 6px 0; /* <<< Adjusted spacing */
+    font-size: 0.9em;
+    color: #0056b3;
+}
+
+/* Results Grid Layout */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.result-block {
+    /* border: 1px dashed #ccc; */ /* Original border */
+    border: 1px solid #e9ecef; /* <<< Softer solid border */
+    min-height: 160px; /* <<< Slightly increased height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    background-color: #f8f9fa; /* <<< Kept light background */
+    border-radius: 8px; /* <<< Matched module radius */
+    color: #6c757d; /* <<< Slightly adjusted color */
+}
+
+/* Report Section Specific */
+.report-prompt {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* Ensure report buttons container styles are applied */
+.report-buttons-container {
+    text-align: center;
+    margin-top: 20px;
+    padding-bottom: 10px;
+}
+
+/* Adjust button spacing if needed */
+.report-buttons-container .form-button {
+    margin: 0 8px;
+}
+
+/* Style for grouping input and icon button */
+.input-with-button {
+    display: flex;
+    align-items: center; /* Vertically align input and button */
+    position: relative; /* Needed for potential absolute positioning inside */
+}
+
+.input-with-button .form-input {
+    /* Input takes most space */
+    flex-grow: 1;
+}
+
+.input-with-button .icon-button {
+    /* Specific styles for the icon button */
+    padding: 10px 12px; /* Match input padding */
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    background-color: #f8f9fa; /* Light background */
+    border: 1px solid #ccc; /* Match input border */
+    border-left: none; /* Remove left border to merge */
+    color: #495057;
+    font-size: 1.2em; /* Adjust icon size */
+    line-height: 1; /* Prevent extra height */
+    flex-shrink: 0; /* Prevent button from shrinking */
+    cursor: pointer; /* Add cursor pointer */
+}
+
+.input-with-button .icon-button:hover {
+    background-color: #e9ecef;
+}
+
+/* Ensure location input wrapper takes full width */
+.location-input-wrapper.flex-grow {
+    flex-grow: 1;
+    /* max-width: none; */ /* Removing this override - let the 400px below apply */
+}
+.location-input-wrapper .input-with-button .form-input {
+     max-width: 300px; /* <<< Re-apply max-width to the input within the group */
+}
+
+/* CompetitorAnalysisScene Specific Styles */
+
+.competitor-analysis .tabs {
+  margin-bottom: 25px; /* 增加标签和内容之间的间距 */
+  border-bottom: 2px solid #eee; /* 在标签下方添加分隔线 */
+  padding-bottom: 5px; /* 调整分隔线位置 */
+}
+
+.competitor-analysis .tab-button {
+  padding: 10px 18px; /* 调整按钮内边距 */
+  margin-right: 8px; /* 调整按钮间距 */
+  border: none;
+  background-color: transparent;
+  border-bottom: 3px solid transparent; /* 默认无下边框 */
+  cursor: pointer;
+  font-size: 1em;
+  color: #666;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.competitor-analysis .tab-button:hover {
+  color: #007bff;
+}
+
+.competitor-analysis .tab-button.active {
+  color: #007bff;
+  font-weight: 600; /* 加粗激活的标签 */
+  border-bottom-color: #007bff; /* 为激活的标签添加下边框 */
+}
+
+.competitor-analysis .tab-content {
+  padding: 20px 5px; /* 为标签页内容添加一些内边距 */
+  display: flex; /* 改为 flex 布局 */
+  gap: 40px; /* 设置图表和表格之间的间距 */
+  flex-wrap: wrap; /* 允许换行 */
+}
+
+.competitor-analysis .chart-container {
+  flex: 1; 
+  min-width: 300px; 
+  max-width: 100%;
+  overflow-x: auto; /* 如果图表过宽，添加水平滚动 */
+}
+
+.competitor-analysis .table-container {
+  flex: 1; 
+  min-width: 400px; /* Increased min-width slightly */
+  /* margin-left: auto; */ /* Removed centering for now, might conflict with flex:1 */
+  /* margin-right: auto; */
+  width: 100%; /* Ensure it tries to take space */
+  max-width: 600px; /* Optional: Set a max-width if needed */
+  max-width: 100%;
+  overflow-x: auto; /* 表格过宽时添加水平滚动 */
+}
+
+.competitor-analysis .chart-container h3,
+.competitor-analysis .table-container h3 {
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.data-table {
+  width: 100%;
+  /* border-collapse: collapse; */ /* Changed */
+  border-collapse: separate; /* Use separate for border-spacing */
+  border-spacing: 0; /* Remove spacing between cells */
+  margin-top: 10px;
+  border: none; /* Remove outer table border */
+}
+
+.data-table th, .data-table td {
+  /* border: 1px solid #e0e0e0; */ /* Removed cell borders */
+  border: none;
+  border-bottom: 1px solid #eee; /* Add bottom border for row separation */
+  padding: 12px 15px; /* Adjusted padding */
+  text-align: left;
+  font-size: 0.9em;
+  vertical-align: middle; /* Align cell content vertically */
+}
+
+.data-table th {
+  /* background-color: #f8f9fa; */ /* Removed header background */
+  background-color: transparent;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd; /* Make header separator slightly thicker */
+  text-align: left; /* Ensure left alignment */
+}
+
+/* Remove zebra striping */
+.data-table tbody tr:nth-child(even) {
+  /* background-color: #f8f9fa; */
+  background-color: transparent;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f8f9fa; /* Keep subtle hover effect */
+}
+
+/* Remove bottom border from the last row */
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table .top-rank {
+  font-weight: normal; /* Remove default bold for top rank */
+}
+
+.data-table .rank-cell {
+  text-align: center; /* 排名居中 */
+  font-weight: bold;
+  width: 50px; /* 固定排名列宽度 */
+}
+
+/* Styles for Score Bar Visualization */
+.score-bar-container {
+  position: relative;
+  height: 22px; /* Bar height */
+  background-color: #e9ecef; /* Background of the bar area */
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-width: 100px; /* Ensure minimum width */
+}
+
+.score-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background-color: #007bff; /* Blue color for the score, matching site's theme */
+  border-radius: 4px 0 0 4px; /* Match container radius */
+  z-index: 1;
+  transition: width 0.3s ease-in-out; /* Animate width changes */
+}
+
+.score-value {
+  position: relative;
+  z-index: 2;
+  font-size: 0.9em;
+  padding-left: 8px; /* Space from the left edge */
+  padding-right: 8px; /* Space from the right edge */
+  color: #464646; /* Default text color */
+  mix-blend-mode: difference; /* Attempt to make text visible on bar */
+  color: white; /* Force white for better contrast on green */
+  font-weight: 500;
+}
+
+.no-data {
+  color: #888;
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+}
+
+/* 模态框通用样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 900px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-close-button:hover {
+  color: #333;
+}
+
+.modal-actions {
+  padding: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #eee;
+}
+
+/* 提示词模态框样式 */
+.prompt-modal h2 {
+  margin: 0;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  font-size: 1.2em;
+}
+
+.prompt-container {
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 0.9em;
+  background-color: #f8f9fa;
+  white-space: pre-wrap;
+  max-height: 60vh;
+}
+
+/* 报告内容样式 */
+.report-content {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  min-height: 200px;
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: auto; /* 添加水平滚动条 */
+  max-width: 100%; /* 限制最大宽度 */
+  word-wrap: break-word; /* 允许长单词断行 */
+}
+
+.markdown-content {
+  font-size: 0.95em;
+  line-height: 1.6;
+  overflow-x: auto; /* 水平滚动处理宽内容 */
+  max-width: 100%;
+  word-break: break-word; /* 允许在任意字符间断行 */
+}
+
+/* Markdown 内容样式 */
+.markdown-content h1 {
+  font-size: 1.8em;
+  margin-top: 0;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.markdown-content h2 {
+  font-size: 1.5em;
+  margin-top: 25px;
+  color: #444;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.markdown-content h3 {
+  font-size: 1.2em;
+  margin-top: 20px;
+  color: #555;
+}
+
+.markdown-content p {
+  margin: 15px 0;
+}
+
+.markdown-content ul, 
+.markdown-content ol {
+  padding-left: 20px;
+}
+
+.markdown-content li {
+  margin-bottom: 5px;
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  table-layout: fixed; /* 固定表格布局 */
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: left;
+  word-break: break-word; /* 允许单元格内容换行 */
+  overflow-wrap: break-word; /* 确保长文本换行 */
+}
+
+.markdown-content th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+.markdown-content tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #007bff;
+  padding-left: 15px;
+  margin-left: 0;
+  color: #666;
+}
+
+.markdown-content code {
+  background-color: #f5f5f5;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.markdown-content pre {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto; /* 代码块使用滚动条 */
+  max-width: 100%;
+  white-space: pre-wrap; /* 允许代码换行 */
+}
+
+.markdown-content pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* 楼盘问答模块样式 */
+.property-qa-module {
+  margin-bottom: 10px;
+}
+
+.qa-container {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  border-radius: 8px;
+  background-color: #fff;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.conversation-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  overflow-x: hidden; /* 防止水平滚动 */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: #f9f9f9;
+  max-width: 100%;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+  overflow-wrap: break-word; /* 确保文本换行 */
+  word-break: break-word; /* 在单词内断行 */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+  align-self: flex-end;
+  background-color: #007bff;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.assistant-message {
+  align-self: flex-start;
+  background-color: white;
+  color: #333;
+  border: 1px solid #eaeaea;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.message-content {
+  word-break: break-word;
+  overflow-x: auto; /* 对代码块等内容添加水平滚动 */
+  max-width: 100%;
+}
+
+.message-content p:first-child {
+  margin-top: 0;
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.qa-input-container {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  background-color: white;
+}
+
+.qa-input {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: none;
+  height: 24px;
+  line-height: 24px;
+  max-height: 100px;
+  overflow-y: auto;
+  font-family: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+
+.qa-input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.qa-input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.qa-send-button {
+  margin-left: 10px;
+  height: 50px;
+  min-width: 80px;
+  border-radius: 8px;
+}
+
+.qa-tip {
+  color: #888;
+  font-size: 14px;
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+}
+
+/* 调整楼盘问答中的Markdown内容样式 */
+.assistant-message .markdown-content h1,
+.assistant-message .markdown-content h2,
+.assistant-message .markdown-content h3 {
+  font-size: 1em;
+  margin: 10px 0;
+  border: none;
+  padding: 0;
+}
+
+.assistant-message .markdown-content p {
+  margin: 8px 0;
+}
+
+/* 确保图表容器不会溢出 */
+.chart-container {
+  max-width: 100%;
+  overflow-x: auto; /* 如果图表过宽，添加水平滚动 */
+}
+
+/* 防止表格容器撑开布局 */
+.table-container {
+  max-width: 100%;
+  overflow-x: auto; /* 表格过宽时添加水平滚动 */
+}
+
+/* 客户厚度分析数据展示样式 */
+.analysis-content {
+  width: 100%;
+}
+
+.analysis-header {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eaeaea;
+  padding-bottom: 15px;
+}
+
+.analysis-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.analysis-title-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.analysis-label {
+  font-weight: 600;
+  color: #555;
+  margin-right: 8px;
+}
+
+.analysis-value {
+  color: #333;
+}
+
+.analysis-value.highlight {
+  font-weight: 600;
+  color: #1890ff;
+  font-size: 1.05em;
+}
+
+.analysis-data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.data-category-card {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 10px;
+}
+
+.data-category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.data-category-title {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95em;
+}
+
+.data-category-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.data-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.data-label {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.data-value {
+  font-weight: 600;
+  color: #333;
+  font-size: 1em;
+}
+
+.property-name-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 0.8;
+  margin-right: 120px;
+}
+
+.property-name-wrapper .form-input,
+.location-input-wrapper .form-input {
+  width: 100%;
+}
+
+/* 在较小屏幕上调整布局 */
+@media (max-width: 992px) {
+  .form-row-flex {
+    flex-direction: column;
+  }
+  
+  .property-name-wrapper,
+  .location-input-wrapper {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+  
+  .analyze-button-wrapper {
+    width: 100%;
+    align-self: auto;
+  }
+  
+  .analyze-button-wrapper button {
+    width: 100%;
+  }
+}
+
+/* 在售典型项目样式 */
+.typical-project-info {
+  margin-top: 25px;
+  background-color: #f0f7ff;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.typical-project-title {
+  font-weight: 600;
+  /* color: #1890ff; */
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d6e8ff;
+  font-size: 1em;
+}
+
+.typical-project-data {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.typical-project-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.typical-data-item {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  min-width: 230px;
+}
+
+.typical-label {
+  font-weight: 500;
+  color: #555;
+  margin-right: 8px;
+}
+
+.typical-value {
+  /* color: #1890ff; */
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .typical-project-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .typical-data-item {
+    min-width: auto;
+  }
+}
+
+/* 客户厚度场景样式增强 */
+.scene-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* margin-bottom: 25px; */
+  /* padding-bottom: 12px; */
+  color: #333;
+  font-size: 26px;
+}
+
+.title-icon, .module-icon, .category-icon, .project-icon, .button-icon {
+  margin-right: 8px;
+  font-size: 1.1em;
+}
+
+.module-title {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+/* 按钮增强 */
+.form-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);
+}
+
+.primary-button:hover {
+  background: linear-gradient(135deg, #40a9ff 0%, #096dd9 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(24, 144, 255, 0.4);
+}
+
+.primary-button:disabled {
+  background: linear-gradient(135deg, #bfbfbf 0%, #8c8c8c 100%);
+  box-shadow: none;
+  transform: none;
+}
+
+.icon-button {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.icon-button:hover {
+  background: linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 100%);
+  transform: translateY(-1px);
+}
+
+/* 加载指示器优化 */
+.loading-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  color: #666;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(24, 144, 255, 0.2);
+  border-radius: 50%;
+  border-top-color: #1890ff;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 15px;
+}
+
+.button-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 卡片增强 */
+.data-category-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+}
+
+.data-category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #1890ff, #096dd9);
+  border-radius: 4px 0 0 4px;
+}
+
+.data-category-card:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.data-category-title {
+  display: flex;
+  align-items: center;
+}
+
+/* 典型项目信息增强 */
+.typical-project-info {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e6f7ff 100%);
+  border-left: 4px solid #096dd9;
+}
+
+.typical-project-title {
+  display: flex;
+  align-items: center;
+  font-size: 1.05em;
+}
+
+/* 空状态美化 */
+.empty-state {
+  background-color: #f5f5f5;
+  border: 1px dashed #d9d9d9;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  color: #8c8c8c;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state p::before {
+  content: '📋';
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+/* 地图模态框样式 */
+.map-modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0;
+  z-index: 20;
+  transition: all 0.2s ease;
+}
+
+.map-modal-close-btn:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+  transform: rotate(90deg);
+}
+
+.map-modal-container {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  min-width: 600px;
+  max-width: 80%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.map-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.report-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.report-buttons .secondary-button {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+  color: #333;
+  border: 1px solid #d9d9d9;
+}
+
+.report-buttons .secondary-button:hover {
+  background: linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 100%);
+  border-color: #bfbfbf;
+}
+
+/* 产业客群基数模块样式 */
+.potential-customer-module,
+.change-customer-module {
+  margin-top: 20px;
+}
+
+.potential-customer-content {
+  background-color: white;
+  /* border-radius: 8px; */
+  /* padding: 20px; */
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
+}
+
+/* 吸附客群来源图表样式 */
+.attract-source-chart-wrapper {
+  margin-top: 20px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.chart-icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.chart-container {
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+/* 客户基数模块样式 */
+.customer-base-content {
+  background-color: white;
+  /* border-radius: 8px; */
+  /* padding: 20px; */
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
+}
+
+.customer-base-columns {
+  display: flex;
+  gap: 20px;
+}
+
+.customer-base-column {
+  flex: 1;
+  min-width: 0; /* 防止内容溢出 */
+}
+
+.column-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+/* 响应式布局 */
+@media (max-width: 992px) {
+  .customer-base-columns {
+    flex-direction: column;
+  }
+}
+
+/* 标签页样式 */
+.tabbed-customer-base {
+  width: 100%;
+}
+
+.tab-selector {
+  display: flex;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  /* display: flex; */  /*竞品筛选的标签按钮排列*/
+  align-items: center;
+  margin-right: 15px;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+.tab-button.active {
+  color: #1890ff;
+  border-bottom-color: #1890ff;
+  font-weight: 500;
+}
+
+.tab-icon {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.tab-content {
+  padding: 10px 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .tab-button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  
+  .tab-icon {
+    margin-right: 5px;
+    font-size: 16px;
+  }
+}

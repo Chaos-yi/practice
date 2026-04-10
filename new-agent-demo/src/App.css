@@ -1,0 +1,43 @@
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: sans-serif;
+  background-color: #f8f9fa; /* Light grey background similar to image */
+}
+
+.app-container {
+  display: flex;
+  height: 100vh; /* Full viewport height */
+}
+
+/* Basic Styling for the columns - adjust widths as needed */
+.left-sidebar {
+  width: 280px; /* Increased width */
+  background-color: #f8f9fa; /* Sidebar background */
+  border-right: 1px solid #e0e0e0; /* Separator line */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.center-area {
+  flex-grow: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #ffffff;
+  position: relative; 
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.right-sidebar {
+  width: 280px; /* Increased width */
+  background-color: #f8f9fa; /* Sidebar background */
+  border-left: 1px solid #e0e0e0; /* Separator line */
+  padding: 20px;
+  box-sizing: border-box;
+} 

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朋友圈分析 · 脱单助手</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 首页 -->
+  <section id="page-home" class="page active">
+    <div class="home-inner">
+      <div class="home-icon">💌</div>
+      <h1 class="home-title">朋友圈分析<br/>脱单助手</h1>
+      <p class="home-desc">上传 TA 的朋友圈截图<br/>AI 帮你读懂 TA，制定专属追求攻略</p>
+      <ul class="home-features">
+        <li><span class="dot"></span>深度性格与兴趣分析</li>
+        <li><span class="dot"></span>个性化破冰话题推荐</li>
+        <li><span class="dot"></span>约会场景 & 雷区提示</li>
+        <li><span class="dot"></span>表白时机与方式建议</li>
+      </ul>
+      <button class="btn-primary" id="btn-start">开始分析</button>
+      <p class="privacy-note">截图仅用于本次分析，不存储、不上传</p>
+    </div>
+  </section>
+
+  <!-- 上传页 -->
+  <section id="page-upload" class="page">
+    <div class="page-header">
+      <button class="btn-back" id="btn-back">&#8592;</button>
+      <h2>上传截图</h2>
+    </div>
+    <div class="upload-area" id="upload-area">
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple hidden />
+      <div class="upload-placeholder" id="upload-placeholder">
+        <div class="upload-icon">📷</div>
+        <p>点击添加朋友圈截图</p>
+        <span>支持 JPG / PNG / WEBP，单张 ≤ 10MB</span>
+      </div>
+      <div id="preview-grid" class="preview-grid"></div>
+    </div>
+
+    <div class="upload-footer">
+      <p class="upload-count" id="upload-count">已添加 <strong>0</strong> 张，至少需要 5 张</p>
+      <button class="btn-primary" id="btn-submit" disabled>开始 AI 分析</button>
+    </div>
+  </section>
+
+  <!-- 分析中页 -->
+  <section id="page-loading" class="page">
+    <div class="loading-inner">
+      <div class="loading-spinner"></div>
+      <p class="loading-title">AI 正在深度分析中</p>
+      <p class="loading-sub">正在解读 TA 的性格、兴趣与生活方式…</p>
+      <div class="loading-steps" id="loading-steps">
+        <div class="step active" id="step-1">分析朋友圈内容</div>
+        <div class="step" id="step-2">构建人物画像</div>
+        <div class="step" id="step-3">生成追求攻略</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="page-result" class="page">
+    <div class="result-header">
+      <h2>分析报告</h2>
+      <button class="btn-text" id="btn-reanalyze">重新分析</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="portrait">人物画像</button>
+      <button class="tab" data-tab="style">朋友圈风格</button>
+      <button class="tab" data-tab="strategy">追求攻略</button>
+    </div>
+
+    <div class="tab-content active" id="tab-portrait">
+      <div class="card">
+        <h3 class="card-title">性格特点</h3>
+        <div id="personality-tags" class="tags"></div>
+        <div id="personality-descs" class="desc-list"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">兴趣爱好</h3>
+        <div id="interests" class="tags"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">生活方式</h3>
+        <p id="lifestyle" class="text-body"></p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">情感状态</h3>
+        <p id="emotion-status" class="text-body"></p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-style">
+      <div class="card">
+        <h3 class="card-title">发圈频率</h3>
+        <p id="style-frequency" class="text-body"></p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">内容类型</h3>
+        <div id="style-content-types" class="tags"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">情绪倾向</h3>
+        <p id="style-mood" class="text-body"></p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">表达风格</h3>
+        <p id="style-expression" class="text-body"></p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-strategy">
+      <div class="card">
+        <h3 class="card-title">破冰话题推荐</h3>
+        <div id="topics" class="topic-list"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">约会场景建议</h3>
+        <div id="date-ideas" class="date-list"></div>
+      </div>
+      <div class="card warn-card">
+        <h3 class="card-title">⚠️ 注意雷区</h3>
+        <ul id="avoid-list" class="bullet-list"></ul>
+      </div>
+      <div class="card highlight-card">
+        <h3 class="card-title">💬 表白建议</h3>
+        <p id="confession" class="text-body"></p>
+      </div>
+    </div>
+
+    <div class="summary-card" id="summary-card">
+      <p id="summary-text"></p>
+    </div>
+  </section>
+
+  <!-- 错误提示 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
